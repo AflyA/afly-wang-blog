@@ -5,4 +5,11 @@
 <description>个人博客，不定期更新。</description>
 <language>zh-CN</language>
 <atom:link href="https://afly.wang/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Hello world</title>
+<link>https://afly.wang/#/post/ece28678-cf0f-4930-b440-d8c594e3c6e8</link>
+<guid>https://afly.wang/#/post/ece28678-cf0f-4930-b440-d8c594e3c6e8</guid>
+<pubDate>Fri, 25 Dec 2026 16:00:00 GMT</pubDate>
+<description>hello，这是我的第一篇博客。</description>
+</item>
 </channel></rss>
