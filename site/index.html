@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="alternate" type="application/rss+xml" title="偏页" href="./feed.xml">
+  <link rel="canonical" href="https://afly.wang/">
+  <meta name="description" content="偏页，个人博客，不定期更新。">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>偏页 · 个人博客</title>
+  <script id="avatar-clock">
+    (() => {
+      // 北京时间为 UTC+8。用偏移后的 UTC 星期，避免把浏览器本地时区计算两次。
+      const offset = 8 * 60 * 60 * 1000;
+      const oneDay = 24 * 60 * 60 * 1000;
+      let timer;
+      function sync() {
+        const weekday = document.getElementById('weekday');
+        const weekend = document.getElementById('weekend');
+        if (!weekday || !weekend) return;
+        const now = Date.now() + offset;
+        const day = new Date(now).getUTCDay();
+        const restDay = day === 6 || day === 0;
+        weekday.hidden = restDay;
+        weekend.hidden = !restDay;
+        clearTimeout(timer);
+        timer = setTimeout(sync, oneDay - now % oneDay);
+      }
+      if (document.readyState === 'complete') sync();
+      else document.addEventListener('DOMContentLoaded', sync, { once: true });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) sync() });
+      window.addEventListener('pageshow', sync);
+      window.addEventListener('focus', sync);
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-eKRZZzs2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-_dR9IGGz.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
